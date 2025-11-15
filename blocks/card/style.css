@@ -1,0 +1,21 @@
+/**
+ * Card Block Styles
+ * Frontend styles for the Card block
+ */
+
+/* Import card component styles */
+@import '../../template-parts/components/card/card.css';
+
+/* Block wrapper styles */
+.wp-block-infinity-card {
+	display: block;
+}
+
+/* Alignment support */
+.wp-block-infinity-card.alignwide {
+	max-width: var(--wp--style--global--wide-size, 1200px);
+}
+
+.wp-block-infinity-card.alignfull {
+	max-width: 100%;
+}

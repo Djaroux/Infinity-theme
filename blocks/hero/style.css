@@ -1,0 +1,44 @@
+/**
+ * Hero Block Styles
+ * Frontend styles for the Hero block
+ */
+
+/* Import hero component styles */
+@import '../../template-parts/components/hero/hero.css';
+
+/* Block wrapper styles */
+.wp-block-infinity-hero {
+	display: block;
+	position: relative;
+}
+
+/* Alignment support */
+.wp-block-infinity-hero.alignwide {
+	max-width: var(--wp--style--global--wide-size, 1200px);
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.wp-block-infinity-hero.alignfull {
+	max-width: 100%;
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+	margin-right: calc(50% - 50vw);
+}
+
+/* Height variants */
+.wp-block-infinity-hero--height-small {
+	min-height: 400px;
+}
+
+.wp-block-infinity-hero--height-medium {
+	min-height: 600px;
+}
+
+.wp-block-infinity-hero--height-large {
+	min-height: 800px;
+}
+
+.wp-block-infinity-hero--height-full {
+	min-height: 100vh;
+}

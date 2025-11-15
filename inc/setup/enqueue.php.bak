@@ -1,0 +1,240 @@
+<?php
+/**
+ * Enqueue Scripts and Styles
+ *
+ * Handles asset loading for both development (Vite) and production modes.
+ *
+ * @package Infinity
+ * @since 1.0.0
+ */
+
+namespace Infinity\Setup;
+
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Enqueue frontend scripts and styles
+ *
+ * @since 1.0.0
+ * @return void
+ */
+function enqueue_assets() {
+	// Check if we're in development mode.
+	$is_dev_mode = defined( 'INFINITY_DEV_MODE' ) && INFINITY_DEV_MODE;
+
+	if ( $is_dev_mode ) {
+		// Development mode - load from Vite dev server.
+		enqueue_vite_dev_assets();
+	} else {
+		// Production mode - load from manifest.
+		enqueue_production_assets();
+	}
+
+	// Localize script with AJAX URL and nonce.
+	wp_localize_script(
+		'infinity-main',
+		'infinityData',
+		array(
+			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			'nonce'   => wp_create_nonce( 'infinity-nonce' ),
+			'siteUrl' => get_site_url(),
+			'themeUrl' => get_template_directory_uri(),
+		)
+	);
+
+	// Remove default WordPress block library styles if needed.
+	// Uncomment if you want to provide your own block styles.
+	// wp_dequeue_style( 'wp-block-library' );
+}
+
+add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_assets' );
+
+/**
+ * Enqueue assets for Vite development mode
+ *
+ * @since 1.0.0
+ * @return void
+ */
+function enqueue_vite_dev_assets() {
+	$vite_server_url = 'http://localhost:3000';
+
+	// Enqueue Vite client for HMR.
+	wp_enqueue_script(
+		'vite-client',
+		$vite_server_url . '/@vite/client',
+		array(),
+		null,
+		false
+	);
+
+	// Add type="module" attribute.
+	add_filter(
+		'script_loader_tag',
+		function ( $tag, $handle ) {
+			if ( 'vite-client' === $handle || 'infinity-main' === $handle ) {
+				$tag = str_replace( '<script ', '<script type="module" ', $tag );
+			}
+			return $tag;
+		},
+		10,
+		2
+	);
+
+	// Enqueue main JavaScript entry point.
+	wp_enqueue_script(
+		'infinity-main',
+		$vite_server_url . '/js/main.js',
+		array(),
+		null,
+		false
+	);
+}
+
+/**
+ * Enqueue assets for production mode
+ *
+ * @since 1.0.0
+ * @return void
+ */
+function enqueue_production_assets() {
+	$manifest_path = get_template_directory() . '/assets/dist/manifest.json';
+
+	// Check if manifest file exists.
+	if ( ! file_exists( $manifest_path ) ) {
+		// Log error if in debug mode.
+		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			error_log( 'Infinity Theme: manifest.json not found at ' . $manifest_path );
+		}
+		return;
+	}
+
+	// Read and decode manifest.
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	$manifest_content = file_get_contents( $manifest_path );
+	$manifest         = json_decode( $manifest_content, true );
+
+	if ( ! $manifest || json_last_error() !== JSON_ERROR_NONE ) {
+		// Log error if in debug mode.
+		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			error_log( 'Infinity Theme: Failed to parse manifest.json' );
+		}
+		return;
+	}
+
+	$dist_uri = get_template_directory_uri() . '/assets/dist/';
+
+	// Enqueue main CSS if exists.
+	if ( isset( $manifest['js/main.js']['css'] ) && is_array( $manifest['js/main.js']['css'] ) ) {
+		foreach ( $manifest['js/main.js']['css'] as $index => $css_file ) {
+			wp_enqueue_style(
+				'infinity-main-' . $index,
+				$dist_uri . $css_file,
+				array(),
+				null
+			);
+		}
+	}
+
+	// Enqueue main JavaScript.
+	if ( isset( $manifest['js/main.js']['file'] ) ) {
+		wp_enqueue_script(
+			'infinity-main',
+			$dist_uri . $manifest['js/main.js']['file'],
+			array(),
+			null,
+			true
+		);
+
+		// Add type="module" attribute for production build.
+		add_filter(
+			'script_loader_tag',
+			function ( $tag, $handle ) {
+				if ( 'infinity-main' === $handle ) {
+					$tag = str_replace( '<script ', '<script type="module" ', $tag );
+				}
+				return $tag;
+			},
+			10,
+			2
+		);
+	}
+}
+
+/**
+ * Enqueue block editor assets
+ *
+ * @since 1.0.0
+ * @return void
+ */
+function enqueue_editor_assets() {
+	// Check if editor.css exists.
+	$editor_css_path = get_template_directory() . '/assets/dist/css/editor.css';
+	$editor_css_uri  = get_template_directory_uri() . '/assets/dist/css/editor.css';
+
+	if ( file_exists( $editor_css_path ) ) {
+		// Enqueue editor styles.
+		wp_enqueue_style(
+			'infinity-editor-styles',
+			$editor_css_uri,
+			array(),
+			filemtime( $editor_css_path )
+		);
+	}
+}
+
+add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\enqueue_editor_assets' );
+
+/**
+ * Add preconnect for Google Fonts (optional)
+ *
+ * @since 1.0.0
+ * @param array  $urls           URLs to print for resource hints.
+ * @param string $relation_type  The relation type the URLs are printed.
+ * @return array URLs to print for resource hints.
+ */
+function resource_hints( $urls, $relation_type ) {
+	if ( wp_style_is( 'infinity-fonts', 'queue' ) && 'preconnect' === $relation_type ) {
+		$urls[] = array(
+			'href' => 'https://fonts.gstatic.com',
+			'crossorigin',
+		);
+	}
+
+	return $urls;
+}
+
+add_filter( 'wp_resource_hints', __NAMESPACE__ . '\resource_hints', 10, 2 );
+
+/**
+ * Remove WordPress version from scripts and styles
+ *
+ * @since 1.0.0
+ * @param string $src Script or style source URL.
+ * @return string Modified source URL.
+ */
+function remove_wp_version_strings( $src ) {
+	global $wp_version;
+
+	// Remove version parameter.
+	$parsed = parse_url( $src );
+	if ( isset( $parsed['query'] ) ) {
+		parse_str( $parsed['query'], $params );
+		if ( isset( $params['ver'] ) && $params['ver'] === $wp_version ) {
+			unset( $params['ver'] );
+			$src = $parsed['scheme'] . '://' . $parsed['host'] . $parsed['path'];
+			if ( ! empty( $params ) ) {
+				$src .= '?' . http_build_query( $params );
+			}
+		}
+	}
+
+	return $src;
+}
+
+add_filter( 'script_loader_src', __NAMESPACE__ . '\remove_wp_version_strings' );
+add_filter( 'style_loader_src', __NAMESPACE__ . '\remove_wp_version_strings' );

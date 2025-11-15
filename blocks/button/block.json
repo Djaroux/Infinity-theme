@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "infinity/button",
+	"version": "1.0.0",
+	"title": "Button",
+	"category": "infinity-blocks",
+	"description": "A customizable button with multiple styles and sizes.",
+	"keywords": ["button", "link", "cta", "call to action"],
+	"textdomain": "infinity",
+	"attributes": {
+		"text": {
+			"type": "string",
+			"default": "Click me"
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"style": {
+			"type": "string",
+			"default": "primary",
+			"enum": ["primary", "secondary", "outline", "ghost"]
+		},
+		"size": {
+			"type": "string",
+			"default": "medium",
+			"enum": ["small", "medium", "large"]
+		},
+		"icon": {
+			"type": "boolean",
+			"default": false
+		},
+		"iconPosition": {
+			"type": "string",
+			"default": "after",
+			"enum": ["before", "after"]
+		},
+		"openInNewTab": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": true,
+		"alignWide": false,
+		"customClassName": true,
+		"anchor": true
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

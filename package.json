@@ -1,0 +1,22 @@
+{
+  "name": "infinity-2025",
+  "version": "1.0.0",
+  "description": "Infinity 2025 - Starter Theme WordPress",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "wordpress",
+    "theme",
+    "starter"
+  ],
+  "author": "Infinity Studio",
+  "license": "GPL-2.0-or-later",
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "vite-plugin-live-reload": "^3.0.0"
+  },
+  "dependencies": {}
+}

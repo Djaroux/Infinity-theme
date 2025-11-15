@@ -1,0 +1,20 @@
+{
+  "name": "infinity-studio/infinity-2025",
+  "description": "Infinity 2025 - Starter Theme WordPress Hybrid",
+  "type": "wordpress-theme",
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    {
+      "name": "Infinity Studio",
+      "email": "contact@infinitystudio.com"
+    }
+  ],
+  "require": {
+    "php": ">=8.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Infinity\\": "inc/"
+    }
+  }
+}

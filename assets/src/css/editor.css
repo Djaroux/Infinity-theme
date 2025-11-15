@@ -1,0 +1,83 @@
+/**
+ * Gutenberg Editor Styles
+ *
+ * @package Infinity
+ * @since 1.0.0
+ */
+
+/* Import base variables and typography */
+@import './base/variables.css';
+@import './base/typography.css';
+
+/* Editor wrapper */
+.editor-styles-wrapper {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+}
+
+/* Editor content width */
+.wp-block {
+  max-width: var(--container-lg);
+}
+
+/* Editor headings */
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4,
+.editor-styles-wrapper h5,
+.editor-styles-wrapper h6 {
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+/* Editor paragraphs */
+.editor-styles-wrapper p {
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Editor buttons */
+.wp-block-button__link {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+}
+
+/* Editor block spacing */
+.wp-block[data-align="full"] {
+  max-width: none;
+}
+
+.wp-block[data-align="wide"] {
+  max-width: var(--container-xl);
+}
+
+/* Custom color palette preview */
+.has-primary-color {
+  color: var(--color-primary);
+}
+
+.has-primary-background-color {
+  background-color: var(--color-primary);
+}
+
+.has-secondary-color {
+  color: var(--color-secondary);
+}
+
+.has-secondary-background-color {
+  background-color: var(--color-secondary);
+}
+
+.has-accent-color {
+  color: var(--color-accent);
+}
+
+.has-accent-background-color {
+  background-color: var(--color-accent);
+}

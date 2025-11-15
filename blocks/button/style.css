@@ -1,0 +1,28 @@
+/**
+ * Button Block Styles
+ * Frontend styles for the Button block
+ */
+
+/* Import button component styles */
+@import '../../template-parts/components/button/button.css';
+
+/* Block wrapper styles */
+.wp-block-infinity-button {
+	display: inline-block;
+}
+
+/* Alignment support */
+.wp-block-infinity-button.aligncenter {
+	text-align: center;
+	display: block;
+}
+
+.wp-block-infinity-button.alignright {
+	text-align: right;
+	display: block;
+}
+
+.wp-block-infinity-button.alignleft {
+	text-align: left;
+	display: block;
+}

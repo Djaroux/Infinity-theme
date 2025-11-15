@@ -1,0 +1,18 @@
+PLACEHOLDER IMAGE REQUIRED
+========================
+
+This file should be replaced with an actual JPG image file named "placeholder.jpg"
+
+Recommended specifications:
+- Format: JPEG
+- Dimensions: 1200 x 800 pixels
+- File size: < 200KB (optimized)
+- Usage: Default placeholder image for posts and pages without featured images
+
+You can create a simple placeholder image using:
+- Online tools: placeholder.com, unsplash.com, pexels.com
+- Design software: Photoshop, Figma, Canva
+- Code generation: ImageMagick, GD Library
+
+Example command with ImageMagick:
+convert -size 1200x800 xc:#f0f0f0 -gravity center -pointsize 48 -fill #999999 -annotate +0+0 "Infinity 2025" placeholder.jpg

@@ -1,0 +1,65 @@
+/**
+ * Card Block Editor Styles
+ * Styles specific to the block editor
+ */
+
+/* Editor-specific styles */
+.wp-block-infinity-card .card {
+	pointer-events: none;
+}
+
+.wp-block-infinity-card .card__title,
+.wp-block-infinity-card .card__text {
+	display: block;
+}
+
+/* Image preview in inspector */
+.card-image-preview {
+	margin-bottom: 16px;
+}
+
+.card-image-preview img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: 4px;
+}
+
+.card-image-actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+/* Link preview */
+.wp-block-infinity-card .card__link-preview {
+	margin-top: 12px;
+	padding: 8px;
+	background-color: #f0f0f0;
+	border-radius: 4px;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+}
+
+.wp-block-infinity-card .card__link-preview small {
+	color: #757575;
+	font-size: 12px;
+	word-break: break-all;
+}
+
+/* Editor placeholders */
+.wp-block-infinity-card .card__title[data-rich-text-placeholder]::after,
+.wp-block-infinity-card .card__text[data-rich-text-placeholder]::after {
+	color: #757575;
+	opacity: 0.8;
+}
+
+/* Selected state */
+.wp-block-infinity-card.is-selected .card {
+	outline: 2px solid var(--wp-admin-theme-color, #007cba);
+	outline-offset: 2px;
+}
+
+/* Empty state */
+.wp-block-infinity-card .card__image:empty {
+	display: none;
+}

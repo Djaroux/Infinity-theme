@@ -1,0 +1,25 @@
+SCREENSHOT IMAGE REQUIRED
+=========================
+
+This file should be replaced with an actual PNG image file named "screenshot.png"
+
+WordPress Theme Screenshot Requirements:
+- Format: PNG (required by WordPress)
+- Dimensions: 1200 x 900 pixels (4:3 ratio, required by WordPress)
+- File size: < 1MB
+- Usage: Theme preview image in WordPress admin (Appearance > Themes)
+
+Important Notes:
+- The screenshot is MANDATORY for theme submission to WordPress.org
+- It should show the theme's homepage or main layout
+- Avoid including promotional text or call-to-actions
+- Use actual content, not Lorem Ipsum if possible
+
+How to create:
+1. Set up your theme with demo content
+2. Take a browser screenshot at appropriate resolution
+3. Crop to exactly 1200 x 900 pixels
+4. Save as PNG format
+5. Optimize the file size (tools: TinyPNG, ImageOptim)
+
+Without this screenshot, the theme will show a blank placeholder in the WordPress admin.

@@ -1,0 +1,93 @@
+/**
+ * Main CSS Entry Point
+ * Point d'entrée principal pour tous les styles du thème
+ *
+ * @package Infinity
+ * @since 1.0.0
+ */
+
+/* ========== Base Styles ========== */
+@import './base/reset.css';
+@import './base/variables.css';
+@import './base/typography.css';
+
+/* ========== Layouts ========== */
+@import './layouts/grid.css';
+@import './layouts/containers.css';
+@import './layouts/spacing.css';
+
+/* ========== Utilities ========== */
+@import './utilities/display.css';
+@import './utilities/text.css';
+
+/* ========== Components ========== */
+@import './components/button.css';
+@import './components/card.css';
+@import './components/hero.css';
+
+/* ========== Global Styles ========== */
+body {
+  background-color: var(--color-background);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-secondary);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* WordPress Specific */
+.alignleft {
+  float: left;
+  margin-right: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.alignright {
+  float: right;
+  margin-left: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.aligncenter {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: var(--spacing-sm);
+}
+
+.alignfull {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.alignwide {
+  max-width: var(--container-xl);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Screen reader text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

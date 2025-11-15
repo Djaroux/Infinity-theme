@@ -1,0 +1,16 @@
+# WordPress
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+
+# Theme
+node_modules/
+vendor/
+assets/dist/
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Build
+*.map

@@ -1,0 +1,17 @@
+# Copyright (C) 2025 Infinity Studio
+# This file is distributed under the same license as the Infinity 2025 theme.
+msgid ""
+msgstr ""
+"Project-Id-Version: Infinity 2025 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/infinity-2025\n"
+"POT-Creation-Date: 2025-11-15 00:00:00+00:00\n"
+"PO-Revision-Date: 2025-11-15 00:00:00+00:00\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Infinity Studio <contact@infinitystudio.com>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: WordPress\n"
+"X-Domain: infinity\n"

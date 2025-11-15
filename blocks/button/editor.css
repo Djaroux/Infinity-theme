@@ -1,0 +1,41 @@
+/**
+ * Button Block Editor Styles
+ * Styles specific to the block editor
+ */
+
+/* Editor-specific styles */
+.wp-block-infinity-button .button {
+	cursor: pointer;
+	pointer-events: none;
+}
+
+.wp-block-infinity-button .button__text {
+	display: inline-block;
+}
+
+/* URL preview */
+.wp-block-infinity-button .button-url-preview {
+	margin-top: 8px;
+	padding: 4px 8px;
+	background-color: #f0f0f0;
+	border-radius: 4px;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+}
+
+.wp-block-infinity-button .button-url-preview small {
+	color: #757575;
+	font-size: 12px;
+	word-break: break-all;
+}
+
+/* Editor placeholder */
+.wp-block-infinity-button .button__text[data-rich-text-placeholder]::after {
+	color: #757575;
+	opacity: 0.8;
+}
+
+/* Selected state */
+.wp-block-infinity-button.is-selected .button {
+	outline: 2px solid var(--wp-admin-theme-color, #007cba);
+	outline-offset: 2px;
+}
