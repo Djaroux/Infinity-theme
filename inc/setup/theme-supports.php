@@ -87,8 +87,9 @@ function register_theme_supports() {
 	// Add support for editor styles.
 	add_theme_support( 'editor-styles' );
 
-	// Add editor stylesheet.
-	add_editor_style( 'assets/dist/css/editor.css' );
+	// Add editor stylesheet - use the correct path from assets/src/
+	// Note: WordPress will automatically look in the theme root
+	add_editor_style( 'assets/src/css/editor.css' );
 
 	// Add support for wide alignment.
 	add_theme_support( 'align-wide' );
