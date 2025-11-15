@@ -25,8 +25,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return void
  */
 function infinity_gutenberg_editor_support() {
-	// Add editor stylesheet.
-	add_editor_style( 'assets/css/editor-style.css' );
+	// Add editor stylesheet if it exists.
+	$editor_style = get_template_directory() . '/assets/css/editor-style.css';
+	if ( file_exists( $editor_style ) ) {
+		add_editor_style( 'assets/css/editor-style.css' );
+	}
 
 	// Add custom gradient presets.
 	add_theme_support(
@@ -110,21 +113,27 @@ add_action( 'init', 'infinity_register_custom_blocks' );
  * @return void
  */
 function infinity_enqueue_block_editor_assets() {
-	// Enqueue custom block editor script.
-	wp_enqueue_script(
-		'infinity-block-editor',
-		get_template_directory_uri() . '/assets/js/block-editor.js',
-		array( 'wp-blocks', 'wp-dom-ready', 'wp-edit-post' ),
-		INFINITY_VERSION,
-		true
-	);
+	// Enqueue custom block editor script if it exists.
+	$block_editor_js = get_template_directory() . '/assets/js/block-editor.js';
+	if ( file_exists( $block_editor_js ) ) {
+		wp_enqueue_script(
+			'infinity-block-editor',
+			get_template_directory_uri() . '/assets/js/block-editor.js',
+			array( 'wp-blocks', 'wp-dom-ready', 'wp-edit-post' ),
+			INFINITY_VERSION,
+			true
+		);
+	}
 
-	// Enqueue custom block editor styles.
-	wp_enqueue_style(
-		'infinity-block-editor-styles',
-		get_template_directory_uri() . '/assets/css/block-editor.css',
-		array(),
-		INFINITY_VERSION
-	);
+	// Enqueue custom block editor styles if it exists.
+	$block_editor_css = get_template_directory() . '/assets/css/block-editor.css';
+	if ( file_exists( $block_editor_css ) ) {
+		wp_enqueue_style(
+			'infinity-block-editor-styles',
+			get_template_directory_uri() . '/assets/css/block-editor.css',
+			array(),
+			INFINITY_VERSION
+		);
+	}
 }
 add_action( 'enqueue_block_editor_assets', 'infinity_enqueue_block_editor_assets' );

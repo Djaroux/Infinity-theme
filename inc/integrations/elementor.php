@@ -76,7 +76,12 @@ add_action( 'elementor/theme/register_locations', 'infinity_register_elementor_l
  * @return void
  */
 function infinity_elementor_default_settings() {
-	// Check if Elementor is active.
+	// Check if Elementor plugin is installed and active.
+	if ( ! class_exists( '\Elementor\Plugin' ) ) {
+		return;
+	}
+
+	// Check if Elementor is loaded.
 	if ( ! did_action( 'elementor/loaded' ) ) {
 		return;
 	}
@@ -127,6 +132,11 @@ add_action( 'after_switch_theme', 'infinity_elementor_default_settings' );
  * @return void
  */
 function infinity_elementor_disable_defaults() {
+	// Check if Elementor plugin is installed and active.
+	if ( ! class_exists( '\Elementor\Plugin' ) ) {
+		return;
+	}
+
 	// Disable default colors.
 	update_option( 'elementor_disable_color_schemes', 'yes' );
 
